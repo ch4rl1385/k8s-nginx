@@ -7,7 +7,7 @@ metadata:
 spec:                   
   containers:           
     - name: nginx       
-      image: mundo-nginx-image:1.0   
+      image: ch4rl1385/mundo-nginx-image:1.0   
       imagePullPolicy: Never         
       ports:                        
         - containerPort: 80         
