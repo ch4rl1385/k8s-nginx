@@ -1,0 +1,13 @@
+apiVersion: v1          
+kind: Pod               
+metadata:               
+  name: mi-primer-pod   
+  labels:               
+    app: back           
+spec:                   
+  containers:           
+    - name: nginx       
+      image: mundo-nginx-image:1.0   
+      imagePullPolicy: Never         
+      ports:                        
+        - containerPort: 80         

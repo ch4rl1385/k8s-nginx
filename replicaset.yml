@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: mi-primer-replicaset
+  labels:
+    app: rs-back
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: back
+      tier: backend
+  template:
+    metadata:
+      labels:
+        app: back
+        tier: backend
+    spec:
+      containers:
+        - name: nginx
+          image: mundo-nginx-image:1.0
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 80
