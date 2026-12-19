@@ -27,4 +27,6 @@ jobs:                                            # TRABAJOS A EJECUTAR:
         with:                                    #     - Toma los archivos de la carpeta actual (context: .)
           context: .                             #     - Sube el resultado a Docker Hub (push: true)
           push: true                             #     - Le pone la etiqueta 'tu-usuario/mundo-nginx:latest'
-          tags: ${{ secrets.DOCKERHUB_USERNAME }}/mundo-nginx:latest
+          tags: |
+            ${{ secrets.DOCKERHUB_USERNAME }}/mundo-nginx:1.0
+            ${{ secrets.DOCKERHUB_USERNAME }}/mundo-nginx:2.0
