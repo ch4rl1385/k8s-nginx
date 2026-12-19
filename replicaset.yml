@@ -19,6 +19,6 @@ spec:
       containers:
         - name: nginx
           image: mundo-nginx:1.0
-          imagePullPolicy: Never
+#          imagePullPolicy: Never
           ports:
             - containerPort: 80
