@@ -1,0 +1,30 @@
+name: CI - Construir y subir imagen a Docker Hub   # Nombre descriptivo que verás en la pestaña Actions de GitHub.
+
+on:                                              # EVENTOS DISPARADORES (cuándo se enciende este robot):
+  push:                                          #   1. Al hacer 'git push' (subir cambios)
+    branches: [ "main" ]                         #      únicamente en la rama principal 'main'.
+    paths:                                       #   2. Filtro inteligente: solo se dispara si el commit modifica
+      - 'index.html'                             #      tu página web (index.html)
+      - 'Dockerfile'                             #      o las instrucciones de la imagen (Dockerfile).
+  workflow_dispatch:                             #   3. Permite lanzarlo manualmente con un botón en la web de GitHub.
+
+jobs:                                            # TRABAJOS A EJECUTAR:
+  build-and-push:                                #   Identificador interno de este trabajo.
+    runs-on: ubuntu-latest                       #   Alquila una máquina virtual Linux (Ubuntu) temporal y gratuita en GitHub.
+    steps:                                       #   PASOS SECUENCIALES dentro de esa máquina Ubuntu:
+
+      - name: 1. Descargar código del repositorio
+        uses: actions/checkout@v4                #     Clona los archivos de tu repo (index.html y Dockerfile) dentro del Ubuntu.
+
+      - name: 2. Iniciar sesión en Docker Hub
+        uses: docker/login-action@v3             #     Ejecuta 'docker login' de forma segura sin exponer claves en el log,
+        with:                                    #     leyendo los secretos que guardaste en Settings -> Secrets:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: 3. Construir y subir imagen
+        uses: docker/build-push-action@v6        #     Ejecuta 'docker build' y 'docker push' en una sola acción:
+        with:                                    #     - Toma los archivos de la carpeta actual (context: .)
+          context: .                             #     - Sube el resultado a Docker Hub (push: true)
+          push: true                             #     - Le pone la etiqueta 'tu-usuario/mundo-nginx:latest'
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/mundo-nginx:latest
