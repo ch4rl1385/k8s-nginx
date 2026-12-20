@@ -1,25 +1,25 @@
-#apiVersion: v1
-#kind: Service
-#metadata:
-#  name: mi-primer-servicio
-#spec:
-#  type: LoadBalancer
-#  selector:
-#    app: back           # Conecta con cualquier Pod que tenga la etiqueta app: back
-#  ports:
-#    - port: 8080        # Puerto de entrada en tu PC (localhost:8080)
-#      targetPort: 80   
-
-#-------Servicio tipo NodePort
 apiVersion: v1
 kind: Service
 metadata:
-  name: mi-primer-servicio-nodeport
+  name: mi-primer-servicio
 spec:
-  type: NodePort
+  type: LoadBalancer
   selector:
     app: back           # Conecta con cualquier Pod que tenga la etiqueta app: back
   ports:
-    - port: 8080         # Puerto interno del Service (para comunicación dentro del clúster)
-      targetPort: 80   # Puerto real donde escucha la aplicación (Nginx) dentro del contenedor
-      nodePort: 30008  # Puerto expuesto en el nodo para acceder desde fuera (rango: 30000-32767)  
+    - port: 8080        # Puerto de entrada en tu PC (localhost:8080)
+      targetPort: 80   
+      
+#-------Servicio tipo NodePort
+#apiVersion: v1
+#kind: Service
+#metadata:
+#  name: mi-primer-servicio-nodeport
+#spec:
+#  type: NodePort
+#  selector:
+#    app: back           # Conecta con cualquier Pod que tenga la etiqueta app: back
+#  ports:
+#    - port: 8080         # Puerto interno del Service (para comunicación dentro del clúster)
+#      targetPort: 80   # Puerto real donde escucha la aplicación (Nginx) dentro del contenedor
+#      nodePort: 30008  # Puerto expuesto en el nodo para acceder desde fuera (rango: 30000-32767)  
