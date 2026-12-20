@@ -1,11 +1,25 @@
+#apiVersion: v1
+#kind: Service
+#metadata:
+#  name: mi-primer-servicio
+#spec:
+#  type: LoadBalancer
+#  selector:
+#    app: back           # Conecta con cualquier Pod que tenga la etiqueta app: back
+#  ports:
+#    - port: 8080        # Puerto de entrada en tu PC (localhost:8080)
+#      targetPort: 80   
+
+#-------Servicio tipo NodePort
 apiVersion: v1
 kind: Service
 metadata:
-  name: mi-primer-servicio
+  name: mi-primer-servicio-nodeport
 spec:
-  type: LoadBalancer
+  type: NodePort
   selector:
     app: back           # Conecta con cualquier Pod que tenga la etiqueta app: back
   ports:
-    - port: 8080        # Puerto de entrada en tu PC (localhost:8080)
+    - protocol: TCP
+      port: 9090        # Puerto de entrada en tu PC (localhost:9090)
       targetPort: 80   
