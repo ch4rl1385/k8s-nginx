@@ -19,6 +19,6 @@ spec:
       containers:
       - name: web
         image: ch4rl1385/mundo-nginx:2.0
-        command: [ "sh", "-c", "echo \"Pod hostname: $(hostname)\" > /usr/share/nginx/html/index.html && nginx -g 'daemon off;'" ]
+        command: [ "sh", "-c", "echo \"Pod hostname: $(hostname)\" >> /usr/share/nginx/html/index.html && nginx -g 'daemon off;'" ]
         ports:
         - containerPort: 80
