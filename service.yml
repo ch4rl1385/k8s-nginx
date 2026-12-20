@@ -20,6 +20,6 @@ spec:
   selector:
     app: back           # Conecta con cualquier Pod que tenga la etiqueta app: back
   ports:
-    - protocol: TCP
-      port: 9090        # Puerto de entrada en tu PC (localhost:9090)
-      targetPort: 80   
+    - port: 80         # Puerto interno del Service (para comunicación dentro del clúster)
+      targetPort: 80   # Puerto real donde escucha la aplicación (Nginx) dentro del contenedor
+      nodePort: 30008  # Puerto expuesto en el nodo para acceder desde fuera (rango: 30000-32767)  
